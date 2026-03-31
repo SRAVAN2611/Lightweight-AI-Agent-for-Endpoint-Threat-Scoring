@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+scapy
+psutil
+pandas
+numpy
+scikit-learn
+websockets
+joblib

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CyberShield AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root{--bg:#07111c;--panel:rgba(10,22,38,.84);--line:rgba(122,186,214,.18);--text:#eef9ff;--muted:#87a6ba;--accent:#1fd2d2;--accent2:#7ce38b;--danger:#ff5263;--warn:#ffbc4b;--ring:rgba(255,255,255,.08);--shadow:0 24px 60px rgba(0,0,0,.35)}
+    body[data-theme="light"]{--bg:#eaf3fb;--panel:rgba(255,255,255,.88);--line:rgba(18,71,106,.12);--text:#10253b;--muted:#557188;--accent:#108bb8;--accent2:#2eae63;--danger:#de3350;--warn:#db9200;--ring:rgba(16,37,59,.08)}
+    body[data-theme="neon"]{--bg:#030809;--panel:rgba(5,12,14,.9);--line:rgba(0,255,208,.16);--text:#e9fff8;--muted:#79cdbf;--accent:#00ffd0;--accent2:#f6ff38;--danger:#ff3566;--warn:#ffbd24}
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:"Space Grotesk",sans-serif;color:var(--text);background:radial-gradient(circle at 15% 20%,rgba(31,210,210,.18),transparent 24%),radial-gradient(circle at 82% 18%,rgba(255,82,99,.16),transparent 22%),linear-gradient(135deg,var(--bg),#09111a 40%,var(--bg));overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:36px 36px;opacity:.26;pointer-events:none}
+    #particles{position:fixed;inset:0;z-index:0}.flash{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:5;background:radial-gradient(circle,rgba(255,82,99,.34),transparent 60%);transition:opacity .18s}.flash.on{opacity:1}
+    .app{position:relative;z-index:1;width:min(1500px,calc(100% - 28px));margin:16px auto 40px}.glass{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.01)),var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);backdrop-filter:blur(16px)}
+    .top,.xp,.card{border-radius:26px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 20px;margin-bottom:14px}.logoWrap{display:flex;align-items:center;gap:16px}.logo{min-width:160px;padding:16px 18px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(31,210,210,.18),rgba(255,82,99,.12));color:var(--text);font-family:"Orbitron",sans-serif;font-weight:800;letter-spacing:.18em;cursor:pointer;position:relative;overflow:hidden}.logo span{display:block;margin-top:4px;font-size:.72rem;color:var(--muted)}
+    h1,h2,h3{margin:0;font-family:"Orbitron",sans-serif}p{margin:6px 0 0;color:var(--muted)}.badges,.chips{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.badge,.chip,.pill{padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04)}.badge,.pill{font-size:.76rem;letter-spacing:.18em;font-family:"Orbitron",sans-serif}.badge.online{color:var(--accent2)}.badge.alert{color:var(--danger)}.chip span{display:block;font-size:.72rem;color:var(--muted);letter-spacing:.18em;text-transform:uppercase}.chip strong{font-family:"Orbitron",sans-serif}
+    .xp{display:grid;grid-template-columns:180px 1fr 140px;gap:14px;align-items:center;padding:14px 18px;margin-bottom:16px}.bar{height:14px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden}.fill{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{padding:18px;position:relative;overflow:hidden}.head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:14px}.head p{font-size:.88rem}
+    .hero,.term,.charts{grid-column:span 4;min-height:408px}.map{grid-column:span 5;min-height:332px}.insights{grid-column:span 4;min-height:332px}.controls{grid-column:span 3;min-height:332px}.tableCard{grid-column:span 12;min-height:310px}
+    .gaugeBox{display:grid;place-items:center;margin:6px 0 14px}.gauge{width:min(240px,75%);aspect-ratio:1}.gauge circle{fill:none;stroke-width:10;transform:rotate(-90deg);transform-origin:50% 50%}.gauge .bg{stroke:var(--ring)}.gauge .fg{stroke:url(#grad);stroke-linecap:round;stroke-dasharray:351.86;stroke-dashoffset:351.86;transition:stroke-dashoffset .65s}.gTxt{fill:var(--text);text-anchor:middle;font-family:"Orbitron",sans-serif}.gLabel{fill:var(--muted);font-size:12px;letter-spacing:.2em}
+    .summary,.metric,.reason,.note,.chartPane,.mapShell,.terminal,.ctl{border:1px solid var(--line);background:rgba(255,255,255,.03)}.summary,.metric,.reason,.note,.chartPane,.mapShell,.ctl{border-radius:18px}.summary,.metric,.note,.ctl{padding:12px}.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}.metric span{display:block;font-size:.72rem;color:var(--muted);letter-spacing:.18em;text-transform:uppercase}.metric strong{font-family:"Orbitron",sans-serif}
+    .terminal{height:320px;padding:14px;overflow:auto;font-family:Consolas,"Courier New",monospace;font-size:.86rem;line-height:1.48;background:rgba(0,0,0,.34)}.line{margin:0 0 6px;white-space:pre-wrap}.warnLine{color:var(--warn)}.alertLine{color:var(--danger)}
+    .charts{display:flex;flex-direction:column}.stack{display:grid;gap:12px;grid-template-rows:190px 140px;flex:1}.chartPane{padding:12px;position:relative;overflow:hidden;height:100%;min-height:0}.chartPane.big{height:190px}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px;height:140px}.chartPane canvas{display:block!important;width:100%!important;height:100%!important;max-width:100%}
+    .mapShell{height:248px;overflow:hidden;position:relative;background:radial-gradient(circle at 50% 50%,rgba(31,210,210,.08),transparent 45%),linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01))}#attackMap{width:100%;height:100%;display:block}.legend,.rlist,.ilist,.controlsBox{display:grid;gap:10px}.rlist{padding:0;list-style:none;margin:0}.reason{padding:10px 12px}.cRow{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.confBar,.iBar{height:12px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden}.confFill,.iFill{height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .45s}.iMeta{display:flex;justify-content:space-between;color:var(--muted);font-size:.84rem}
+    .btn{padding:14px 16px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(135deg,rgba(31,210,210,.16),rgba(124,227,139,.08));color:var(--text);font-family:"Orbitron",sans-serif;letter-spacing:.08em;cursor:pointer;position:relative;overflow:hidden;transition:transform .18s,box-shadow .18s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(31,210,210,.16)}.btn.stop{background:linear-gradient(135deg,rgba(255,82,99,.16),rgba(255,188,75,.08))}.btn.attack{background:linear-gradient(135deg,rgba(255,82,99,.16),rgba(31,210,210,.08))}
+    table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:.92rem}thead th{color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.18em}.sev{display:inline-flex;padding:6px 10px;border-radius:999px;border:1px solid var(--line);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}.sev.critical,.sev.high{color:var(--danger)}.sev.medium{color:var(--warn)}.sev.low,.sev.info{color:var(--accent2)}
+    .toasts,.achievements{position:fixed;right:20px;display:grid;gap:12px;z-index:6;pointer-events:none}.toasts{top:20px}.achievements{bottom:20px}.toast,.ach{min-width:260px;max-width:320px;padding:14px 16px;border-radius:20px;border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow);animation:up .28s ease}.toast strong,.ach strong{display:block;margin-bottom:4px;font-family:"Orbitron",sans-serif;letter-spacing:.08em}
+    .ripple{position:absolute;width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.45);transform:translate(-50%,-50%) scale(0);animation:ripple .65s ease-out forwards;pointer-events:none}.subtle{margin-top:12px;color:var(--muted);font-size:.82rem}
+    @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes ripple{from{opacity:.8;transform:translate(-50%,-50%) scale(0)}to{opacity:0;transform:translate(-50%,-50%) scale(18)}}
+    @media (max-width:1180px){.hero,.term,.charts,.map,.insights,.controls{grid-column:span 6}.xp{grid-template-columns:1fr}}
+    @media (max-width:760px){.app{width:min(100% - 18px,100%)}.top{flex-direction:column;align-items:stretch}.hero,.term,.charts,.map,.insights,.controls,.tableCard{grid-column:span 12}.stack{grid-template-rows:180px auto}.split{grid-template-columns:1fr;height:auto}.split .chartPane{height:140px}}
+  </style>
+</head>
+<body data-theme="dark">
+  <canvas id="particles"></canvas>
+  <div class="flash" id="flash"></div>
+  <div class="app">
+    <header class="top glass">
+      <div class="logoWrap">
+        <button class="logo" id="logo">CSHLD-AI<span>CLICK / DOUBLE CLICK</span></button>
+        <div><h1>Lightweight AI Agent for Endpoint Threat Scoring</h1><p>Interactive SOC-style endpoint telemetry, attack simulation, explainable AI, and automated response preview.</p></div>
+      </div>
+      <div class="badges">
+        <div class="badge" id="socket">CONNECTING</div>
+        <div class="badge" id="monitor">MONITOR OFF</div>
+        <div class="chip"><span>Security Score</span><strong id="secScore">100</strong></div>
+        <div class="chip"><span>Operator Level</span><strong id="level">1</strong></div>
+      </div>
+    </header>
+    <section class="xp glass">
+      <h3>Analyst Progression</h3>
+      <div class="bar"><div class="fill" id="xpFill"></div></div>
+      <div id="xpTxt">0 / 120 XP</div>
+    </section>
+    <main class="grid">
+      <section class="card glass hero">
+        <div class="head"><div><h3>Threat Score Core</h3><p>Fusion of signature, anomaly, and behavior engines.</p></div><div class="pill" id="threatPill">BENIGN</div></div>
+        <div class="gaugeBox">
+          <svg class="gauge" viewBox="0 0 140 140">
+            <defs><linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="var(--accent)"/><stop offset="100%" stop-color="var(--danger)"/></linearGradient></defs>
+            <circle class="bg" cx="70" cy="70" r="56"></circle><circle class="fg" id="fg" cx="70" cy="70" r="56"></circle>
+            <text class="gTxt gLabel" x="70" y="58">THREAT</text><text class="gTxt" id="gScore" x="70" y="79" font-size="26">0</text><text class="gTxt gLabel" id="gSev" x="70" y="98">STABLE</text>
+          </svg>
+        </div>
+        <div class="summary"><strong id="sumTitle">System stable and awaiting telemetry.</strong><div id="sumMeta">Click Start Monitoring or run a simulation.</div></div>
+        <div class="metrics">
+          <div class="metric"><span>Packet Rate</span><strong id="mPacket">0</strong></div>
+          <div class="metric"><span>CPU Usage</span><strong id="mCpu">0%</strong></div>
+          <div class="metric"><span>Connections</span><strong id="mConn">0</strong></div>
+          <div class="metric"><span>Suspicious Ports</span><strong id="mPorts">0</strong></div>
+        </div>
+      </section>
+      <section class="card glass term">
+        <div class="head"><div><h3>Live SOC Terminal</h3><p>Typed analyst log stream with response trace.</p></div><div class="pill" id="termMode">STREAM READY</div></div>
+        <div class="terminal" id="terminal"></div><div class="subtle">Live logs auto-scroll and highlight attack bursts, explanations, and containment actions.</div>
+      </section>
+      <section class="card glass charts">
+        <div class="head"><div><h3>Telemetry Charts</h3><p>Threat trend, active ports, and threat type mix.</p></div><div class="pill" id="chartMode">REAL TIME</div></div>
+        <div class="stack">
+          <div class="chartPane big"><canvas id="trend"></canvas></div>
+          <div class="split"><div class="chartPane"><canvas id="ports"></canvas></div><div class="chartPane"><canvas id="types"></canvas></div></div>
+        </div>
+      </section>
+      <section class="card glass map">
+        <div class="head"><div><h3>Attack Map</h3><p>Inbound hostile route visualization toward the monitored endpoint.</p></div><div class="pill" id="mapMode">NOMINAL</div></div>
+        <div class="mapShell"><canvas id="attackMap"></canvas></div><div class="legend" id="legend"></div>
+      </section>
+      <section class="card glass insights">
+        <div class="head"><div><h3>AI Insights</h3><p>Explainable reasons, confidence, and feature importance.</p></div><div class="pill" id="confLabel">CONF 0%</div></div>
+        <ul class="rlist" id="reasons"><li class="reason">Awaiting model output.</li></ul>
+        <div><div class="cRow"><span>Confidence</span><strong id="confValue">0%</strong></div><div class="confBar"><div class="confFill" id="confFill"></div></div></div>
+        <div class="ilist" id="importance"></div>
+      </section>
+      <section class="card glass controls">
+        <div class="head"><div><h3>Control Panel</h3><p>Run the agent and inject scenarios.</p></div></div>
+        <div class="controlsBox">
+          <button class="btn" data-a="start">Start Monitoring</button>
+          <button class="btn stop" data-a="stop">Stop Monitoring</button>
+          <button class="btn attack" data-a="ddos">Simulate DDoS</button>
+          <button class="btn attack" data-a="port-scan">Simulate Port Scan</button>
+          <button class="btn attack" data-a="malware">Simulate Malware</button>
+        </div>
+        <div class="note" id="note">Click the logo to toggle dark/light. Double click to activate neon cyber mode.</div>
+      </section>
+      <section class="card glass tableCard">
+        <div class="head"><div><h3>Forensics Table</h3><p>Analyst-ready IP, severity, and simulated mitigation trail.</p></div><div class="pill" id="count">0 EVENTS</div></div>
+        <div style="overflow-x:auto"><table><thead><tr><th>IP</th><th>Time</th><th>Threat</th><th>Severity</th><th>Action</th></tr></thead><tbody id="tbody"><tr><td colspan="5" style="color:var(--muted)">Telemetry entries will appear here after monitoring begins.</td></tr></tbody></table></div>
+      </section>
+    </main>
+  </div>
+  <div class="toasts" id="toasts"></div><div class="achievements" id="achs"></div>
+  <script>
+    const S={ws:null,theme:"dark",xp:0,level:1,events:[],counts:{benign:0,ddos:0,port_scan:0,malware:0},ports:{},queue:[],busy:false,last:0,map:[],demo:false,retry:0,audio:null,timer:null};
+    const E=id=>document.getElementById(id),K={socket:E("socket"),monitor:E("monitor"),sec:E("secScore"),level:E("level"),xpFill:E("xpFill"),xpTxt:E("xpTxt"),fg:E("fg"),gScore:E("gScore"),gSev:E("gSev"),pill:E("threatPill"),sumTitle:E("sumTitle"),sumMeta:E("sumMeta"),mPacket:E("mPacket"),mCpu:E("mCpu"),mConn:E("mConn"),mPorts:E("mPorts"),term:E("terminal"),termMode:E("termMode"),chartMode:E("chartMode"),mapMode:E("mapMode"),legend:E("legend"),reasons:E("reasons"),confLabel:E("confLabel"),confValue:E("confValue"),confFill:E("confFill"),importance:E("importance"),tbody:E("tbody"),count:E("count"),toasts:E("toasts"),achs:E("achs"),flash:E("flash"),particles:E("particles"),map:E("attackMap"),logo:E("logo")};
+    const C=351.86,P=["#1fd2d2","#ff5263","#7ce38b","#ffbc4b","#4ec4ff"];let trend,ports,types;
+    const wsURL=()=>`${location.protocol==="https:"?"wss":"ws"}://${location.host}/ws/telemetry`, api=(u,m="GET")=>fetch(u,{method:m,headers:{"Content-Type":"application/json"}}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+    function charts(){const muted=getComputedStyle(document.body).getPropertyValue("--muted").trim(), base={responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:muted}}}};trend=new Chart(E("trend"),{type:"line",data:{labels:[],datasets:[{label:"Threat Score",data:[],borderColor:P[0],backgroundColor:"rgba(31,210,210,.14)",fill:true,tension:.35,pointRadius:2}]},options:{...base,scales:{x:{ticks:{color:muted},grid:{color:"rgba(255,255,255,.05)"}},y:{min:0,max:100,ticks:{color:muted},grid:{color:"rgba(255,255,255,.05)"}}}}});ports=new Chart(E("ports"),{type:"doughnut",data:{labels:["80","443","22"],datasets:[{data:[1,1,1],backgroundColor:P}]},options:base});types=new Chart(E("types"),{type:"bar",data:{labels:["Benign","DDoS","Recon","Malware"],datasets:[{data:[0,0,0,0],backgroundColor:[P[2],P[0],P[3],P[1]],borderRadius:10}]},options:{...base,scales:{x:{ticks:{color:muted},grid:{display:false}},y:{ticks:{color:muted},grid:{color:"rgba(255,255,255,.05)"}}}}})}
+    function refreshCharts(){const muted=getComputedStyle(document.body).getPropertyValue("--muted").trim();[trend,ports,types].forEach(c=>{if(!c)return;if(c.options.plugins?.legend?.labels)c.options.plugins.legend.labels.color=muted;if(c.options.scales?.x?.ticks)c.options.scales.x.ticks.color=muted;if(c.options.scales?.y?.ticks)c.options.scales.y.ticks.color=muted;c.update("none")})}
+    function toast(t,m,a=false){const n=document.createElement("div");n.className=a?"ach":"toast";n.innerHTML=`<strong>${t}</strong><span>${m}</span>`;(a?K.achs:K.toasts).appendChild(n);setTimeout(()=>n.remove(),a?4200:3400)}
+    function gauge(score,sev){K.fg.style.strokeDashoffset=C-(Math.max(0,Math.min(100,score))/100)*C;K.gScore.textContent=Math.round(score);K.gSev.textContent=sev.toUpperCase()}
+    function status(s){S.monitor=!!s.monitoring_active;K.monitor.textContent=S.monitor?"MONITOR ON":"MONITOR OFF";K.monitor.classList.toggle("online",S.monitor);K.sec.textContent=Math.round(s.security_score??100);if(s.last_event&&!S.events.find(v=>v.event_id===s.last_event.event_id))telemetry(s.last_event)}
+    function telemetry(e){if(!e||S.events.find(v=>v.event_id===e.event_id))return;S.events.push(e);S.events=S.events.slice(-24);S.counts[e.threat_type]=(S.counts[e.threat_type]||0)+1;e.top_ports.forEach(p=>S.ports[p]=(S.ports[p]||0)+1);gauge(e.threat_score,e.severity);K.pill.textContent=e.threat_type.replace("_"," ").toUpperCase();K.sumTitle.textContent=`${e.threat_type.replace("_"," ").toUpperCase()} pressure at ${Math.round(e.threat_score)}/100 with ${e.severity.toUpperCase()} severity.`;K.sumMeta.textContent=`${e.source_ip} • ${new Date(e.timestamp).toLocaleTimeString()} • ${e.response.summary}`;K.mPacket.textContent=Math.round(e.metrics.packet_rate);K.mCpu.textContent=`${Math.round(e.metrics.cpu_usage)}%`;K.mConn.textContent=Math.round(e.metrics.connection_frequency);K.mPorts.textContent=Math.round(e.metrics.port_activity);K.mapMode.textContent=e.status==="alert"?"INBOUND THREAT":"NOMINAL";K.chartMode.textContent=e.sensor_mode.toUpperCase();insights(e);graphs(e);forensics(e);map(e.attack_map||[]);game(e);log(e);if(e.threat_score>=70){flash();beep();toast("Threat Detected",`${e.severity.toUpperCase()} ${e.threat_type.replace("_"," ")} scored ${Math.round(e.threat_score)}.`,true)}if(S.last>=65&&e.threat_score<=25)toast("System Secured","Threat pressure dropped back into a stable range.",true);S.last=e.threat_score}
+    function insights(e){K.reasons.innerHTML="";e.explainability.reasons.forEach(r=>{const li=document.createElement("li");li.className="reason";li.textContent=r;K.reasons.appendChild(li)});const c=Math.round(e.explainability.confidence);K.confValue.textContent=`${c}%`;K.confLabel.textContent=`CONF ${c}%`;K.confFill.style.width=`${c}%`;K.importance.innerHTML="";e.explainability.feature_importance.forEach(f=>{const d=document.createElement("div");d.innerHTML=`<div class="iMeta"><span>${f.label}</span><strong>${f.value.toFixed(1)}%</strong></div><div class="iBar"><div class="iFill" style="width:${f.value}%"></div></div>`;K.importance.appendChild(d)})}
+    function graphs(e){const t=new Date(e.timestamp).toLocaleTimeString();trend.data.labels.push(t);trend.data.datasets[0].data.push(Math.round(e.threat_score));trend.data.labels=trend.data.labels.slice(-12);trend.data.datasets[0].data=trend.data.datasets[0].data.slice(-12);trend.update();const p=Object.entries(S.ports).sort((a,b)=>b[1]-a[1]).slice(0,5);ports.data.labels=p.map(([k])=>`:${k}`);ports.data.datasets[0].data=p.map(([,v])=>v);ports.update();types.data.datasets[0].data=[S.counts.benign||0,S.counts.ddos||0,S.counts.port_scan||0,S.counts.malware||0];types.update()}
+    function forensics(e){if(K.tbody.children.length===1&&K.tbody.textContent.includes("Telemetry"))K.tbody.innerHTML="";const tr=document.createElement("tr");tr.innerHTML=`<td>${e.source_ip}</td><td>${new Date(e.timestamp).toLocaleTimeString()}</td><td>${e.threat_type.replace("_"," ")}</td><td><span class="sev ${e.severity}">${e.severity}</span></td><td>${e.response.summary}</td>`;K.tbody.prepend(tr);while(K.tbody.children.length>12)K.tbody.removeChild(K.tbody.lastChild);K.count.textContent=`${K.tbody.children.length} EVENTS`}
+    function game(e){const gain=e.threat_score>=70?45:e.threat_score>=45?20:8;S.xp=Math.min(1080,S.xp+gain);S.level=Math.min(10,Math.floor(S.xp/120)+1);const base=(S.level-1)*120,prog=Math.min(100,((S.xp-base)/120)*100);K.level.textContent=S.level;K.xpFill.style.width=`${prog}%`;K.xpTxt.textContent=`${S.xp-base} / 120 XP`;K.sec.textContent=Math.round(e.security_score)}
+    function log(e){const t=new Date(e.timestamp).toLocaleTimeString(), level=e.threat_score>=70?"alertLine":e.threat_score>=45?"warnLine":"";queue(`[${t}] SCORE ${String(Math.round(e.threat_score)).padStart(2,"0")} • ${e.severity.toUpperCase()} • ${e.threat_type.replace("_"," ").toUpperCase()} • SRC ${e.source_ip}`,level);queue(`[${t}] REASONS ${e.explainability.reasons.join(" | ")}`);queue(`[${t}] RESPONSE ${e.response.summary}`);K.termMode.textContent=e.status==="alert"?"ALERT FLOW":"BASELINE FLOW"}
+    function queue(text,cls=""){S.queue.push({text,cls});if(!S.busy)drain()}
+    function drain(){const n=S.queue.shift();if(!n){S.busy=false;return}S.busy=true;const d=document.createElement("div");d.className=`line ${n.cls}`;K.term.appendChild(d);let i=0;(function w(){d.textContent=n.text.slice(0,i);i+=2;K.term.scrollTop=K.term.scrollHeight;i<=n.text.length?requestAnimationFrame(w):(K.term.children.length>40&&K.term.removeChild(K.term.firstChild),setTimeout(drain,60))})()}
+    function flash(){K.flash.classList.add("on");setTimeout(()=>K.flash.classList.remove("on"),220)}
+    function audio(){if(!S.audio){const A=window.AudioContext||window.webkitAudioContext;if(A)S.audio=new A()}}
+    function beep(){if(!S.audio)return;const o=S.audio.createOscillator(),g=S.audio.createGain();o.connect(g);g.connect(S.audio.destination);o.type="square";o.frequency.setValueAtTime(740,S.audio.currentTime);g.gain.setValueAtTime(.0001,S.audio.currentTime);g.gain.exponentialRampToValueAtTime(.04,S.audio.currentTime+.01);g.gain.exponentialRampToValueAtTime(.0001,S.audio.currentTime+.2);o.start();o.stop(S.audio.currentTime+.22)}
+    function map(points){S.map=points;drawMap();K.legend.innerHTML=points.length?points.map(p=>`<span class="pill">${p.label}</span>`).join(""):`<span class="pill">No hostile routes</span>`}
+    function drawMap(){const c=K.map,r=c.parentElement.getBoundingClientRect(),x=c.getContext("2d");c.width=r.width*devicePixelRatio;c.height=r.height*devicePixelRatio;x.scale(devicePixelRatio,devicePixelRatio);x.clearRect(0,0,r.width,r.height);x.strokeStyle="rgba(255,255,255,.06)";for(let i=0;i<=r.width;i+=40){x.beginPath();x.moveTo(i,0);x.lineTo(i,r.height);x.stroke()}for(let i=0;i<=r.height;i+=32){x.beginPath();x.moveTo(0,i);x.lineTo(r.width,i);x.stroke()}const end={x:r.width*.62,y:r.height*.46};x.fillStyle="#1fd2d2";x.beginPath();x.arc(end.x,end.y,8,0,Math.PI*2);x.fill();x.strokeStyle="rgba(31,210,210,.35)";x.beginPath();x.arc(end.x,end.y,16,0,Math.PI*2);x.stroke();S.map.forEach((p,i)=>{const s={x:r.width*p.x,y:r.height*p.y},m={x:(s.x+end.x)/2,y:Math.min(s.y,end.y)-40-i*6};x.beginPath();x.moveTo(s.x,s.y);x.quadraticCurveTo(m.x,m.y,end.x,end.y);x.strokeStyle="rgba(255,82,99,.75)";x.lineWidth=2;x.stroke();x.fillStyle="#ff5263";x.beginPath();x.arc(s.x,s.y,5,0,Math.PI*2);x.fill()})}
+    function particles(){const c=K.particles,x=c.getContext("2d"),pts=Array.from({length:70},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.2+.4,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}));const resize=()=>{c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)};(function a(){x.clearRect(0,0,innerWidth,innerHeight);pts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;if(p.x<-20)p.x=innerWidth+20;if(p.x>innerWidth+20)p.x=-20;if(p.y<-20)p.y=innerHeight+20;if(p.y>innerHeight+20)p.y=-20;x.beginPath();x.fillStyle="rgba(31,210,210,.45)";x.arc(p.x,p.y,p.r,0,Math.PI*2);x.fill()});requestAnimationFrame(a)})();resize();addEventListener("resize",()=>{resize();drawMap()})}
+    function theme(t){S.theme=t;document.body.dataset.theme=t;refreshCharts();drawMap();toast("Theme Shift",t==="neon"?"Neon cyber mode engaged.":`${t[0].toUpperCase()+t.slice(1)} mode active.`)}
+    function ripple(ev,host){const r=host.getBoundingClientRect(),s=document.createElement("span");s.className="ripple";s.style.left=`${ev.clientX-r.left}px`;s.style.top=`${ev.clientY-r.top}px`;host.appendChild(s);setTimeout(()=>s.remove(),650)}
+    function socket(){try{S.ws=new WebSocket(wsURL());K.socket.textContent="SOCKET LIVE";K.socket.classList.add("online");K.socket.classList.remove("alert");S.ws.addEventListener("open",()=>{K.socket.textContent="SOCKET LIVE";K.socket.classList.add("online");K.socket.classList.remove("alert");S.retry=0;S.demo=false});S.ws.addEventListener("message",e=>{const m=JSON.parse(e.data);if(m.type==="telemetry")telemetry(m.payload);else if(m.type==="status")status(m.payload);else if(m.type==="toast")toast(m.payload.title,m.payload.message)});S.ws.addEventListener("close",()=>{K.socket.textContent="SOCKET LOST";K.socket.classList.remove("online");K.socket.classList.add("alert");toast("Socket Lost","Reconnecting to the agent stream...");reconnect()})}catch(_){reconnect()}}
+    function reconnect(){S.retry++;if(S.retry>=3&&!S.demo)demo();setTimeout(socket,Math.min(3000+S.retry*800,8000))}
+    async function hydrate(){try{const [s,e]=await Promise.all([api("/api/status"),api("/api/events?limit=8")]);status(s);e.events.reverse().forEach(telemetry)}catch(_){toast("Offline Preview","Backend not reachable yet. Switching to demo visuals.");demo()}}
+    function demo(){if(S.demo)return;S.demo=true;K.socket.textContent="DEMO MODE";K.socket.classList.remove("online");K.socket.classList.add("alert");toast("Demo Mode","Generating synthetic telemetry until the backend comes online.");const tick=()=>{if(!S.demo)return;const tt=["benign","ddos","port_scan","malware"][Math.floor(Math.random()*4)],score=tt==="benign"?Math.random()*25:45+Math.random()*50;telemetry({event_id:`demo-${Date.now()}-${Math.random()}`,timestamp:new Date().toISOString(),source_ip:`203.${~~(Math.random()*255)}.${~~(Math.random()*255)}.${~~(Math.random()*255)}`,threat_type:tt,severity:score>=85?"critical":score>=70?"high":score>=45?"medium":"low",threat_score:score,security_score:Math.max(0,100-score*.78),status:score>=45?"alert":"stable",sensor_mode:"demo",metrics:{packet_rate:Math.round(score*18),port_activity:Math.round(score/5),cpu_usage:Math.round(tt==="malware"?70+Math.random()*25:18+Math.random()*40),connection_frequency:Math.round(score*3.5)},top_ports:tt==="ddos"?[80,443,8080]:tt==="port_scan"?[22,445,3389,8080]:[53,443,4444],attack_map:score>=45?[{label:"Frankfurt",x:.19,y:.31},{label:"Tokyo",x:.82,y:.42}]:[],explainability:{reasons:tt==="benign"?["Traffic stayed close to the baseline profile."]:["High traffic rate","Suspicious ports","Abnormal behavior observed"].slice(0,tt==="ddos"?2:3),confidence:72+Math.random()*22,feature_importance:[{label:"Traffic Rate",value:36},{label:"Process Risk",value:24},{label:"Connection Churn",value:18},{label:"Port Activity",value:14},{label:"CPU Spike",value:8}]},response:{summary:score>=70?"block_ip; isolate_host":"tighten_monitoring"}});setTimeout(tick,2600)};tick()}
+    function bind(){document.querySelectorAll(".btn").forEach(b=>b.addEventListener("click",async ev=>{audio();ripple(ev,b);const a=b.dataset.a;try{if(a==="start"){await api("/api/monitoring/start","POST");toast("Monitoring","Real-time monitoring started.")}else if(a==="stop"){await api("/api/monitoring/stop","POST");toast("Monitoring","Real-time monitoring stopped.")}else if(a==="ddos"){await api("/api/simulate/ddos","POST");toast("Simulation","DDoS attack queued.")}else if(a==="port-scan"){await api("/api/simulate/port-scan","POST");toast("Simulation","Port scan queued.")}else if(a==="malware"){await api("/api/simulate/malware","POST");toast("Simulation","Malware CPU spike queued.")}}catch(_){toast("Backend Required","This control action needs the FastAPI server running.")}}));K.logo.addEventListener("click",ev=>{audio();ripple(ev,K.logo);clearTimeout(S.timer);S.timer=setTimeout(()=>theme(S.theme==="dark"?"light":"dark"),180)});K.logo.addEventListener("dblclick",ev=>{ev.preventDefault();clearTimeout(S.timer);theme(S.theme==="neon"?"dark":"neon")});document.addEventListener("click",audio,{once:true})}
+    charts();particles();drawMap();bind();hydrate();socket();gauge(0,"stable");queue("[BOOT] CyberShield AI dashboard initialized.");queue("[BOOT] Waiting for live telemetry or simulation triggers.");
+  </script>
+</body>
+</html>
